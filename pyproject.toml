@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cutrack"
+version = "0.1.0"
+description = "A GPU-native particle tracking library inspired by trackpy"
+authors = [
+    { name = "cuTrack Developers" }
+]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "cupy-cuda12x",
+    "cudf-cu12",
+    "cucim",
+    "numba",
+    "scikit-image"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "jupyter"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra"
+testpaths = ["tests"]
