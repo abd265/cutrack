@@ -41,3 +41,18 @@ def test_find_candidate_links_handles_cupy_outputs(monkeypatch):
     assert int(row["index_frame1"]) == 5
     assert int(row["index_frame2"]) == 3
     assert pytest.approx(float(row["distance"])) == 0.25
+
+
+def test_find_candidate_links_respects_search_range(monkeypatch):
+    monkeypatch.setattr(link_mod, "NearestNeighbors", lambda *a, **k: _DummyNN())
+
+    frame1 = cudf.DataFrame(
+        {"y": [0.0, 1.0], "x": [0.0, 1.0]}, index=cudf.Index([5, 9], dtype="int64")
+    )
+    frame2 = cudf.DataFrame(
+        {"y": [0.1, 0.9], "x": [0.1, 0.9]}, index=cudf.Index([3, 7], dtype="int64")
+    )
+
+    candidates = link_mod._find_candidate_links(frame1, frame2, search_range=0.2)
+
+    assert len(candidates) == 0

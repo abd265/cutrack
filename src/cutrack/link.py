@@ -52,7 +52,7 @@ def _find_candidate_links(
     # cuML uses ``-1`` to signal that no neighbour was found within the
     # configured radius. Filter those entries out before gathering indices.
     valid_mask = indices_arr >= 0
-    if not bool(cp.all(valid_mask)):
+    if not cp.all(valid_mask).item():
         distances_arr = distances_arr[valid_mask]
         indices_arr = indices_arr[valid_mask]
         frame1_indices = frame1_indices[valid_mask]
@@ -70,6 +70,9 @@ def _find_candidate_links(
 
     if search_range is not None:
         candidates = candidates[candidates["distance"] <= float(search_range)]
+
+    if len(candidates) == 0:
+        return _empty_links()
 
     return candidates
 
